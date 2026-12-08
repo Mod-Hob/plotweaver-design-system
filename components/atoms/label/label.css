@@ -1,5 +1,6 @@
 :host { display: inline-block; }
-.label { display: inline-block; margin-bottom: var(--space-2); color: var(--color-text-primary); font-family: var(--font-family-barlow); font-size: var(--text-regular); font-weight: var(--font-weight-semibold); line-height: 1.4; }
+.label { display: inline-block; margin-bottom: var(--space-2); color: var(--label-color, var(--color-text-primary)); font-family: var(--font-family-barlow); font-size: var(--text-regular); font-weight: var(--font-weight-semibold); line-height: 1.4; }
+:host([theme="dark"]) { --label-color: var(--color-standards-background); }
 .label__row { display: inline-flex; align-items: center; gap: var(--space-0-5); }
 .label__required { color: var(--color-secondary); }
 .label__hint { display: block; margin-top: var(--space-1); color: var(--color-text-standards); font-size: var(--text-small); font-weight: var(--font-weight-medium); line-height: var(--line-height-small); }

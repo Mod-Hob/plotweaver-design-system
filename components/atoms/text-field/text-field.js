@@ -93,7 +93,7 @@ export class PWTextField extends LitElement {
     render() {
         const invalid = this.invalid || (this._showError && !this.validity.valid);
         return html`<link rel="stylesheet" href=${new URL("./text-field.css", import.meta.url).href}>
-          ${this.label ? html`<pw-label text=${this.label} for="field" ?required=${this.required} ?disabled=${this.isDisabled} info=${this.info}></pw-label>` : nothing}
+          ${this.label ? html`<pw-label theme=${this.theme} text=${this.label} for="field" ?required=${this.required} ?disabled=${this.isDisabled} info=${this.info}></pw-label>` : nothing}
           <div class="control ${invalid ? "control--invalid" : ""} ${this.isDisabled ? "control--disabled" : ""}">
             <slot name="prefix">${this.type === "currency" ? html`<span class="control__currency">${this.currency}</span>` : this.icon(this.prefixIcon)}</slot>
             ${this.renderControl()}

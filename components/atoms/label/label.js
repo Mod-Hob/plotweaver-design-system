@@ -2,13 +2,14 @@ import { LitElement, html, nothing } from "lit";
 
 export class PWLabel extends LitElement {
     static properties = {
+        theme: { type: String, reflect: true },
         text: { type: String }, required: { type: Boolean },
         info: { type: String }, hint: { type: String },
         disabled: { type: Boolean }, htmlFor: { type: String, attribute: "for" },
         _open: { state: true }
     };
     constructor() {
-        super(); this.text = ""; this.required = false; this.info = "";
+        super(); this.theme = "light"; this.text = ""; this.required = false; this.info = "";
         this.hint = ""; this.disabled = false; this.htmlFor = ""; this._open = false;
     }
     activate() {
