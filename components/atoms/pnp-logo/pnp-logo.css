@@ -1,0 +1,23 @@
+:host {
+    display: inline-block;
+    max-inline-size: 100%;
+    vertical-align: middle;
+    --pnp-logo-width: var(--size-logo-pnp-light-large);
+    inline-size: var(--pnp-logo-custom-width, var(--pnp-logo-width));
+}
+:host([theme="dark"]) { --pnp-logo-width: var(--size-logo-pnp-dark-large); }
+:host(:is([variant="matt"], [variant="maryam"], [variant="emily"])) {
+    --pnp-logo-width: var(--size-logo-pnp-character-large);
+}
+:host(:is([variant="matt"], [variant="maryam"], [variant="emily"])[size="small"]) {
+    --pnp-logo-width: var(--size-logo-pnp-character-small);
+}
+.logo__image {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    block-size: auto;
+    object-fit: contain;
+}
+.logo__link { display: block; border-radius: var(--radius-sm); }
+.logo__link:focus-visible { outline: 0; box-shadow: var(--focus-ring); }

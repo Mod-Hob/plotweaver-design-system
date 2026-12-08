@@ -1,0 +1,389 @@
+/* base.css
+   Plotweaver design tokens and base styles.
+   Keep raw values in primitives; use semantic tokens in components.
+*/
+
+:root {
+  /* Colors — primitives */
+  --color-white: #fff;
+  --color-black: #000;
+  --color-white-50: rgb(255 255 255 / 50%);
+  --color-gray-500: #999;
+
+  --color-standards-highlight: #f7deb0;
+  --color-standards-screen-black: #382e07;
+  --color-standards-gold: #e5b80b;
+  --color-standards-background: #edeadf;
+  --color-standards-warm-white: #f7f5f0;
+  --color-standards-muted-text: #807660;
+  --color-standards-gold-light: #e9cf72;
+  --color-standards-warm-gray: #d4cfbe;
+  --color-standards-near-white: #f9f9f9;
+  --color-standards-coin-gold: #8b6914;
+
+  --color-secondary-500: #aa556a;
+  --color-secondary-300: #d4a0a7;
+  --color-genre-primary: #cd3252;
+  --gradient-secondary-500: linear-gradient(0deg, #dbb575 3.5%, #aa556a 84.84%);
+
+  --gradient-standards-gold: linear-gradient(180deg, #e59501 0%, #e9cf72 49%, #e59500 100%);
+
+  /* Word pill palette and gradients (Figma export) */
+  --color-word-pill-character: #f2c185;
+  --color-word-pill-character-light: #ffe0b9;
+  --color-word-pill-setting-light: #f8dde1;
+  --color-word-pill-conflict: #5ce1e6;
+  --color-word-pill-conflict-light: #dbf1f2;
+  --color-word-pill-twist: #b6d461;
+  --color-word-pill-twist-light: #eaf3d2;
+  --color-word-pill-object: #b3ceed;
+  --color-word-pill-object-light: #f5f7f9;
+  --color-word-pill-genre: #f8a9a9;
+  --color-word-pill-genre-light: #fbecec;
+  --color-word-pill-regular-light: #e9e1c3;
+  --gradient-word-pill-character: linear-gradient(180deg, var(--color-word-pill-character) 0%, var(--color-word-pill-character-light) 49%, var(--color-word-pill-character) 100%);
+  --gradient-word-pill-setting: linear-gradient(180deg, var(--color-secondary-300) 0%, var(--color-word-pill-setting-light) 48%, var(--color-secondary-300) 100%);
+  --gradient-word-pill-theme: linear-gradient(180deg, var(--color-standards-highlight) 0%, var(--color-white) 50%, var(--color-standards-highlight) 98%);
+  --gradient-word-pill-conflict: linear-gradient(180deg, var(--color-word-pill-conflict) 0%, var(--color-word-pill-conflict-light) 50%, var(--color-word-pill-conflict) 100%);
+  --gradient-word-pill-twist: linear-gradient(180deg, var(--color-word-pill-twist) 0%, var(--color-word-pill-twist-light) 50%, var(--color-word-pill-twist) 99%);
+  --gradient-word-pill-object: linear-gradient(180deg, var(--color-word-pill-object) 0%, var(--color-word-pill-object-light) 50%, var(--color-word-pill-object) 99%);
+  --gradient-word-pill-genre: linear-gradient(180deg, var(--color-word-pill-genre) 0%, var(--color-word-pill-genre-light) 50%, var(--color-word-pill-genre) 100%);
+  --gradient-word-pill-regular: linear-gradient(180deg, var(--color-standards-gold) 0%, var(--color-word-pill-regular-light) 49%, var(--color-standards-gold) 100%);
+
+  /* Colors — semantic */
+  --color-text-primary: var(--color-standards-screen-black);
+  --color-secondary: var(--color-secondary-500);
+  --color-secondary-pressed: var(--color-secondary-300);
+  --color-secondary-disabled: var(--color-gray-500);
+  --gradient-secondary: var(--gradient-secondary-500);
+  --color-error: var(--color-genre-primary);
+  --color-field-light: var(--color-white);
+  --color-field-dark: var(--color-standards-background);
+  --color-on-secondary: var(--color-white);
+  --color-text-muted: var(--color-gray-500);
+  --color-text-standards: var(--color-standards-muted-text);
+  --color-surface-page: var(--color-standards-background);
+  --color-surface-warm: var(--color-standards-warm-white);
+  --color-surface-subtle: var(--color-standards-near-white);
+  --color-border-subtle: var(--color-standards-warm-gray);
+  --color-accent: var(--color-standards-gold);
+  --color-accent-light: var(--color-standards-gold-light);
+  --color-surface-disabled: var(--color-standards-warm-gray);
+  --gradient-accent: var(--gradient-standards-gold);
+  --color-accent-highlight: var(--color-standards-highlight);
+
+  /* Size scale — shared by spacing, radii, and type */
+  --size-0: 0;
+  --size-0-5: 0.125rem;
+  --size-1: 0.25rem;
+  --size-1-5: 0.375rem;
+  --size-2: 0.5rem;
+  --size-3: 0.75rem;
+  --size-4: 1rem;
+  --size-5: 1.25rem;
+  --size-6: 1.5rem;
+  --size-8: 2rem;
+  --size-10: 2.5rem;
+  --size-12: 3rem;
+  --size-14: 3.5rem;
+  --size-16: 4rem;
+  --size-20: 5rem;
+  --size-24: 6rem;
+
+  /* Spacing */
+  --space-0: var(--size-0);
+  --space-0-5: var(--size-0-5);
+  --space-1: var(--size-1);
+  --space-1-5: var(--size-1-5);
+  --space-2: var(--size-2);
+  --space-3: var(--size-3);
+  --space-4: var(--size-4);
+  --space-5: var(--size-5);
+  --space-6: var(--size-6);
+  --space-8: var(--size-8);
+  --space-10: var(--size-10);
+  --space-12: var(--size-12);
+  --space-16: var(--size-16);
+  --space-20: var(--size-20);
+  --space-24: var(--size-24);
+
+  /* Border radius */
+  --radius-none: var(--size-0);
+  --radius-sm: var(--size-1);
+  --radius-md: var(--size-2);
+  --radius-lg: var(--size-3);
+  --radius-xl: var(--size-4);
+  --radius-2xl: var(--size-6);
+  --radius-full: 9999px;
+
+  /* Typography — families and weights */
+  --font-family-barlow: "Barlow", sans-serif;
+  --font-family-barlow-condensed: "Barlow Condensed", sans-serif;
+  --font-family-barlow-semi-condensed: "Barlow Semi Condensed", sans-serif;
+  --font-family-quicksand: "Quicksand", sans-serif;
+
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Typography — tracking */
+  --letter-spacing-tightest: -0.04375rem;
+  --letter-spacing-tighter: -0.01875rem;
+  --letter-spacing-tight: -0.0125rem;
+  --letter-spacing-default: 0;
+
+  /* Typography — line heights */
+  --line-height-title: 6.5rem;
+  --line-height-h1: 4.2rem;
+  --line-height-h2: 3.6rem;
+  --line-height-h3: 3rem;
+  --line-height-h4: 1.5rem;
+  --line-height-h5: 1.9375rem;
+  --line-height-h6: 1.5rem;
+  --line-height-paragraph: 1.375rem;
+  --line-height-quote: 1.5rem;
+  --line-height-price: 2.7rem;
+  --line-height-tier-name: 1.5rem;
+  --line-height-card-copy: 1.125rem;
+  --line-height-small: 1.3125rem;
+
+  /* Typography — roles */
+  --text-title: var(--size-24);
+  --text-h1: var(--size-14);
+  --text-h2: var(--size-12);
+  --text-h3: var(--size-10);
+  --text-h4: var(--size-6);
+  --text-h5: 1.625rem;
+  --text-h6: var(--size-5);
+
+  --text-paragraph: 1.125rem;
+  --text-quote: var(--size-6);
+  --text-price: 2.25rem;
+  --text-tier-price: 2.25rem;
+  --text-tier-name: var(--size-6);
+
+  --text-large: var(--size-5);
+  --text-regular: var(--size-4);
+  --text-small: 0.875rem;
+  --text-tiny: var(--size-3);
+
+  --text-link: 1.125rem;
+  --text-button: var(--size-5);
+  --text-button-medium: var(--size-4);
+  --text-pill-large: var(--size-4);
+  --text-pill-medium: var(--size-3);
+  --text-pill-small: 0.625rem;
+  --radius-word-pill: 0.625rem;
+  --space-word-pill-inline: 0.4375rem;
+  --space-word-pill-block: 0.3125rem;
+  --size-word-pill-small: 1.375rem;
+  --size-word-pill-medium: 1.5rem;
+  --size-word-pill-large: 1.8125rem;
+  --text-badge: 0.625rem;
+  --text-documentation-caption: var(--size-3);
+  --text-documentation-reference: 0.6875rem;
+  --text-card-copy: var(--size-4);
+
+  --size-choice: 1.125rem;
+  --size-radio-ring: 0.3125rem;
+  --size-icon: var(--size-6);
+  --size-icon-small: var(--size-4);
+  --border-width-default: 1px;
+  --border-width-error: 1.5px;
+  --opacity-disabled: 0.4;
+
+  /* Divider thickness and countdown dimensions */
+  --border-width-medium: 2px;
+  --border-width-large: 4px;
+  --size-divider-length: 12.5rem;
+  --size-countdown-divider: 3.75rem;
+  --line-height-countdown-value: 2.375rem;
+
+  /* Brand logo widths — intrinsic SVG dimensions at the default root size */
+  --size-logo-bug-small: var(--size-12);
+  --size-logo-bug-large: var(--size-24);
+  --size-logo-wordmark-small: 15.625rem;
+  --size-logo-wordmark-large: 34.6875rem;
+  --size-logo-stacked-light-small: 17.3125rem;
+  --size-logo-stacked-dark-small: 17.375rem;
+
+  /* Play & Ponder logo widths — intrinsic SVG dimensions */
+  --size-logo-pnp-light-large: 25.5rem;
+  --size-logo-pnp-dark-large: 25.625rem;
+  --size-logo-pnp-character-small: 12.875rem;
+  --size-logo-pnp-character-large: 19rem;
+
+  /* Effects */
+  --shadow-none: none;
+  --shadow-2xs: 0 1px 2px 0 rgb(0 0 0 / 5%);
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 6%), 0 1px 3px 0 rgb(0 0 0 / 10%);
+  --shadow-sm: 0 2px 4px -2px rgb(0 0 0 / 6%), 0 4px 8px -2px rgb(0 0 0 / 10%);
+  --shadow-md: 0 4px 6px -2px rgb(0 0 0 / 3%), 0 12px 16px -4px rgb(0 0 0 / 8%);
+  --shadow-lg: 0 8px 8px -4px rgb(0 0 0 / 3%), 0 20px 24px -4px rgb(0 0 0 / 8%);
+  --shadow-xl: 0 24px 48px -12px rgb(0 0 0 / 18%);
+  --shadow-2xl: 0 32px 64px -12px rgb(0 0 0 / 14%);
+  --shadow-token: 0 0.125rem 0.5rem rgb(0 0 0 / 10%);
+  --shadow-inset-hover: 2px 2px 3px rgb(0 0 0 / 50%) inset;
+  --shadow-inset-pressed: 2px 2px 5px rgb(0 0 0 / 50%) inset;
+  --focus-ring: 0 0 0 0.1875rem var(--color-standards-gold-light);
+}
+
+/* Mobile type scale */
+@media (max-width: 48rem) {
+  :root {
+    --text-h1: var(--size-10);
+    --line-height-h1: 3rem;
+
+    --text-h2: 2.25rem;
+    --line-height-h2: 2.7rem;
+
+    --text-h3: var(--size-8);
+    --line-height-h3: 2.4rem;
+
+    --text-h4: var(--size-6);
+    --line-height-h4: 1.5rem;
+
+    --text-h5: var(--size-6);
+    --line-height-h5: 1.8rem;
+
+    --text-h6: 1.125rem;
+    --line-height-h6: 1.35rem;
+  }
+}
+
+/* Base styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text-primary);
+  background: var(--color-surface-page);
+  font-family: var(--font-family-barlow);
+  font-size: var(--text-regular);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: var(--color-secondary);
+  font-family: var(--font-family-barlow);
+  font-size: var(--text-link);
+  font-weight: var(--font-weight-medium);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+h1 {
+  color: var(--color-secondary);
+  font-family: var(--font-family-quicksand);
+  font-size: var(--text-h1);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-h1);
+}
+
+h2 {
+  color: var(--color-secondary);
+  font-family: var(--font-family-quicksand);
+  font-size: var(--text-h2);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-h2);
+}
+
+h3 {
+  color: var(--color-secondary);
+  font-family: var(--font-family-barlow-semi-condensed);
+  font-size: var(--text-h3);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-h3);
+}
+
+h4 {
+  color: var(--color-secondary);
+  font-family: var(--font-family-quicksand);
+  font-size: var(--text-h4);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-h4);
+}
+
+h5 {
+  color: var(--color-secondary);
+  font-family: var(--font-family-barlow-condensed);
+  font-size: var(--text-h5);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-h5);
+}
+
+h6 {
+  color: var(--color-secondary);
+  font-family: var(--font-family-barlow-semi-condensed);
+  font-size: var(--text-h6);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-h6);
+}
+
+p {
+  font-family: var(--font-family-barlow);
+  font-size: var(--text-paragraph);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-paragraph);
+}
+
+:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+/* Foundation utilities */
+.elevation-none { box-shadow: var(--shadow-none); }
+.elevation-2xs { box-shadow: var(--shadow-2xs); }
+.elevation-xs { box-shadow: var(--shadow-xs); }
+.elevation-sm { box-shadow: var(--shadow-sm); }
+.elevation-md { box-shadow: var(--shadow-md); }
+.elevation-lg { box-shadow: var(--shadow-lg); }
+.elevation-xl { box-shadow: var(--shadow-xl); }
+.elevation-2xl { box-shadow: var(--shadow-2xl); }
+.radius-none { border-radius: var(--radius-none); }
+.radius-sm { border-radius: var(--radius-sm); }
+.radius-md { border-radius: var(--radius-md); }
+.radius-lg { border-radius: var(--radius-lg); }
+.radius-xl { border-radius: var(--radius-xl); }
+.radius-2xl { border-radius: var(--radius-2xl); }
+.radius-full { border-radius: var(--radius-full); }

@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlotWeaver — Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@400;500;600;700&amp;family=Barlow+Semi+Condensed:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="./base.css">
+  <style>
+    .showcase-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-6); }
+    .showcase-header h1 { font-size: var(--text-h4); line-height: var(--line-height-h4); }
+    .showcase-layout { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-items: start; gap: var(--space-6); max-width: 100rem; margin-inline: auto; padding: var(--space-6); }
+    .showcase-nav { position: sticky; top: var(--space-4); max-height: calc(100vh - var(--space-8)); overflow: auto; padding: var(--space-4); background: var(--color-surface-warm); border-radius: var(--radius-md); }
+    .showcase-nav summary { cursor: pointer; font-weight: var(--font-weight-bold); }
+    .nav-group { margin-top: var(--space-4); }
+    .showcase-nav a { display: block; padding-block: var(--space-0-5); font-size: var(--text-regular); color: var(--color-text-primary); text-decoration: none; overflow-wrap: anywhere; }
+    .showcase-nav a:hover, .showcase-nav a:focus-visible { text-decoration: underline; }
+    .showcase-nav .nav-category { color: var(--color-secondary); font-weight: var(--font-weight-bold); }
+    .showcase-nav ul { list-style: none; padding-left: var(--space-3); margin: var(--space-1) 0 0; }
+    main { min-width: 0; display: grid; gap: var(--space-12); }
+    .showcase-category { gap: var(--space-8); }
+    .showcase-category > h2 { border-bottom: var(--border-width-default) solid var(--color-accent); padding-bottom: var(--space-3); }
+    .showcase-category section { scroll-margin-top: var(--space-4); min-width: 0; }
+    .skip-link { position: absolute; inset-inline-start: var(--space-4); top: var(--space-2); transform: translateY(-200%); z-index: 2; padding: var(--space-2); background: var(--color-white); }
+    .skip-link:focus { transform: none; }
+    .token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-4); }
+    .token-swatch { min-width: 0; display: grid; align-content: start; gap: var(--space-1); }
+    .token-sample { height: var(--size-16); border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-md); }
+    .token-swatch code, .token-value, .spacing-example code { overflow-wrap: anywhere; font-size: var(--text-small); }
+    .token-value { color: var(--color-text-standards); }
+    .spacing-example { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 8rem) minmax(0, 1fr); gap: var(--space-2); align-items: center; }
+    .spacing-track { min-width: 0; }
+    .spacing-sample { height: var(--size-3); max-width: 100%; background: var(--color-accent); }
+    @media (max-width: 64rem) {
+      .showcase-layout { grid-template-columns: minmax(0, 1fr); }
+      .showcase-nav { position: static; max-height: none; }
+      .showcase-nav details[open] { display: block; }
+      .showcase-nav .nav-group { display: inline-block; vertical-align: top; width: min(100%, 15rem); }
+    }
+    @media (max-width: 36rem) {
+      .showcase-layout { padding: var(--space-3); }
+      .showcase-header { padding: var(--space-3); }
+      .foundation-panel { padding: var(--space-3); }
+      .spacing-example { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .spacing-track { grid-column: 1 / -1; }
+    }
+    section { display: grid; gap: var(--space-4); }
+    .samples { display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center; }
+    .button-group { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); margin-bottom: var(--space-4); }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: var(--space-4); }
+    .field-group { background: var(--color-surface-warm); padding: var(--space-4); border-radius: var(--radius-md); display: grid; gap: var(--space-3); }
+    .choice-demo { display: grid; gap: var(--space-3); }
+    .choice-demo fieldset { display: grid; gap: var(--space-2); border: 0; padding: 0; margin: 0; }
+    .choice-demo legend { font-weight: var(--font-weight-semibold); margin-bottom: var(--space-2); }
+    .form-example { max-width: 28rem; display: grid; gap: var(--space-4); }
+    .foundation-panel { background: var(--color-white); padding: var(--space-6); border-radius: var(--radius-xl); display: grid; gap: var(--space-5); }
+    .divider-demo { display: grid; gap: var(--space-5); max-width: 20rem; }
+    .divider-vertical-demo { display: flex; flex-wrap: wrap; align-items: start; gap: var(--space-6); }
+    .divider-vertical-demo > div { display: grid; justify-items: center; gap: var(--space-2); }
+    .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--space-10); padding: var(--space-4); }
+    .elevation-card { min-height: 12.5rem; padding: var(--space-4); background: var(--color-surface-page); outline: var(--border-width-default) solid var(--color-accent); outline-offset: -1px; }
+    .radius-swatch { min-height: var(--size-16); min-width: var(--size-16); background: var(--color-surface-page); border: var(--border-width-default) solid var(--color-accent); display: grid; place-items: center; padding: var(--space-2); }
+    .container-pair { display: flex; flex-wrap: wrap; align-items: start; gap: var(--space-8); }
+    .word-pill-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--space-4); }
+    .word-pill-example { display: grid; justify-items: start; align-content: start; gap: var(--space-2); min-width: 0; }
+    .logo-demo { display: grid; gap: var(--space-6); min-width: 0; }
+    .logo-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--space-6); align-items: start; }
+    .logo-example { display: grid; justify-items: start; gap: var(--space-3); min-width: 0; }
+    .logo-example-wide { grid-column: 1 / -1; }
+    /* Theme overrides follow all showcase layout and surface rules. */
+    .showcase-dark { background: var(--color-standards-screen-black); color: var(--color-standards-warm-white); }
+    .showcase-dark :is(h1, h2, h3, h4, h5, h6, legend) { color: var(--color-secondary-300); }
+  </style>
+  <script type="importmap">{"imports":{"lit":"https://cdn.jsdelivr.net/npm/lit@3/+esm","lit/directives/live.js":"https://cdn.jsdelivr.net/npm/lit@3/directives/live.js/+esm"}}</script>
+  <script type="module" src="./components/atoms/button/button.js"></script>
+  <script type="module" src="./components/atoms/label/label.js"></script>
+  <script type="module" src="./components/atoms/text-field/text-field.js"></script>
+  <script type="module" src="./components/atoms/checkbox/checkbox.js"></script>
+  <script type="module" src="./components/atoms/radio/radio.js"></script>
+  <script type="module" src="./components/atoms/divider/divider.js"></script>
+  <script type="module" src="./components/atoms/container/container.js"></script>
+  <script type="module" src="./components/atoms/countdown-digit/countdown-digit.js"></script>
+  <script type="module" src="./components/molecules/countdown/countdown.js"></script>
+  <script type="module" src="./components/atoms/word-pill/word-pill.js"></script>
+  <script type="module" src="./components/atoms/logo/logo.js"></script>
+  <script type="module" src="./components/atoms/pnp-logo/pnp-logo.js"></script>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+  <a class="skip-link" href="#showcase-main">Skip to content</a>
+  <header class="showcase-header showcase-dark">
+    <pw-logo variant="wordmark" size="small" theme="dark" href="#showcase-main"></pw-logo>
+    <h1>PlotWeaver Design System</h1>
+  </header>
+  <div class="showcase-layout">
+  <nav class="showcase-nav" aria-label="Design system sections">
+    <details open>
+      <summary>Contents</summary>
+      <div class="nav-group">
+        <a class="nav-category" href="#foundations">Foundations</a>
+        <ul>
+          <li><a href="#colour-palette">Colour palette</a></li>
+          <li><a href="#typography">Typography</a></li>
+          <li><a href="#spacing">Spacing</a></li>
+          <li><a href="#border-radius">Border radius</a></li>
+          <li><a href="#shadow-elevations">Shadow elevations</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <a class="nav-category" href="#atoms">Atoms</a>
+        <ul>
+          <li><a href="#logos">PlotWeaver logos</a></li>
+          <li><a href="#pnp-logos">Play &amp; Ponder logos</a></li>
+          <li><a href="#dividers">Dividers</a></li>
+          <li><a href="#containers">Containers</a></li>
+          <li><a href="#word-pills">Word pills</a></li>
+          <li><a href="#buttons">Buttons</a></li>
+          <li><a href="#labels">Labels</a></li>
+          <li><a href="#text-fields">Text fields</a></li>
+          <li><a href="#checkboxes">Checkboxes</a></li>
+          <li><a href="#radio-buttons">Radio buttons</a></li>
+          <li><a href="#countdown-digits">Countdown digits</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <a class="nav-category" href="#molecules">Molecules</a>
+        <ul>
+          <li><a href="#countdown-timer">Countdown timer</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <a class="nav-category" href="#implementation-examples">Implementation examples</a>
+        <ul>
+          <li><a href="#native-form">Native form example</a></li>
+        </ul>
+      </div>
+    </details>
+  </nav>
+  <main id="showcase-main" tabindex="-1">
+    <section class="showcase-category" id="foundations" aria-labelledby="foundations-title">
+      <h2 id="foundations-title">Foundations</h2>
+      <section id="colour-palette" aria-labelledby="colour-palette-title">
+        <h3 id="colour-palette-title">Colour palette</h3>
+        <p>Live swatches use the existing design tokens in base.css.</p>
+        <div class="foundation-panel">
+          <h4>Primitive colours</h4>
+          <div class="token-grid">
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-white)" aria-hidden="true"></div><code>--color-white</code><span class="token-value">#fff</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-black)" aria-hidden="true"></div><code>--color-black</code><span class="token-value">#000</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-white-50)" aria-hidden="true"></div><code>--color-white-50</code><span class="token-value">rgb(255 255 255 / 50%)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-gray-500)" aria-hidden="true"></div><code>--color-gray-500</code><span class="token-value">#999</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-standards-highlight)" aria-hidden="true"></div><code>--color-standards-highlight</code><span class="token-value">#f7deb0</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-standards-screen-black)" aria-hidden="true"></div><code>--color-standards-screen-black</code><span class="token-value">#382e07</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-standards-gold)" aria-hidden="true"></div><code>--color-standards-gold</code><span class="token-value">#e5b80b</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-standards-background)" aria-hidden="true"></div><code>--color-standards-background</code><span class="token-value">#edeadf</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-standards-warm-white)" aria-hidden="true"></div><code>--color-standards-warm-white</code><span class="token-value">#f7f5f0</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-standards-muted-text)" aria-hidden="true"></div><code>--color-standards-muted-text</code><span class="token-value">#807660</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-standards-gold-light)" aria-hidden="true"></div><code>--color-standards-gold-light</code><span class="token-value">#e9cf72</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-standards-warm-gray)" aria-hidden="true"></div><code>--color-standards-warm-gray</code><span class="token-value">#d4cfbe</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-standards-near-white)" aria-hidden="true"></div><code>--color-standards-near-white</code><span class="token-value">#f9f9f9</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-standards-coin-gold)" aria-hidden="true"></div><code>--color-standards-coin-gold</code><span class="token-value">#8b6914</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-secondary-500)" aria-hidden="true"></div><code>--color-secondary-500</code><span class="token-value">#aa556a</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-secondary-300)" aria-hidden="true"></div><code>--color-secondary-300</code><span class="token-value">#d4a0a7</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-genre-primary)" aria-hidden="true"></div><code>--color-genre-primary</code><span class="token-value">#cd3252</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-word-pill-character)" aria-hidden="true"></div><code>--color-word-pill-character</code><span class="token-value">#f2c185</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-word-pill-character-light)" aria-hidden="true"></div><code>--color-word-pill-character-light</code><span class="token-value">#ffe0b9</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-word-pill-setting-light)" aria-hidden="true"></div><code>--color-word-pill-setting-light</code><span class="token-value">#f8dde1</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-word-pill-conflict)" aria-hidden="true"></div><code>--color-word-pill-conflict</code><span class="token-value">#5ce1e6</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-word-pill-conflict-light)" aria-hidden="true"></div><code>--color-word-pill-conflict-light</code><span class="token-value">#dbf1f2</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-word-pill-twist)" aria-hidden="true"></div><code>--color-word-pill-twist</code><span class="token-value">#b6d461</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-word-pill-twist-light)" aria-hidden="true"></div><code>--color-word-pill-twist-light</code><span class="token-value">#eaf3d2</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-word-pill-object)" aria-hidden="true"></div><code>--color-word-pill-object</code><span class="token-value">#b3ceed</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-word-pill-object-light)" aria-hidden="true"></div><code>--color-word-pill-object-light</code><span class="token-value">#f5f7f9</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-word-pill-genre)" aria-hidden="true"></div><code>--color-word-pill-genre</code><span class="token-value">#f8a9a9</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-word-pill-genre-light)" aria-hidden="true"></div><code>--color-word-pill-genre-light</code><span class="token-value">#fbecec</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-word-pill-regular-light)" aria-hidden="true"></div><code>--color-word-pill-regular-light</code><span class="token-value">#e9e1c3</span></div>
+          </div>
+          <h4>Semantic colours</h4>
+          <div class="token-grid">
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-text-primary)" aria-hidden="true"></div><code>--color-text-primary</code><span class="token-value">var(--color-standards-screen-black)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-secondary)" aria-hidden="true"></div><code>--color-secondary</code><span class="token-value">var(--color-secondary-500)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-secondary-pressed)" aria-hidden="true"></div><code>--color-secondary-pressed</code><span class="token-value">var(--color-secondary-300)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-secondary-disabled)" aria-hidden="true"></div><code>--color-secondary-disabled</code><span class="token-value">var(--color-gray-500)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-error)" aria-hidden="true"></div><code>--color-error</code><span class="token-value">var(--color-genre-primary)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-field-light)" aria-hidden="true"></div><code>--color-field-light</code><span class="token-value">var(--color-white)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-field-dark)" aria-hidden="true"></div><code>--color-field-dark</code><span class="token-value">var(--color-standards-background)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-on-secondary)" aria-hidden="true"></div><code>--color-on-secondary</code><span class="token-value">var(--color-white)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-text-muted)" aria-hidden="true"></div><code>--color-text-muted</code><span class="token-value">var(--color-gray-500)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-text-standards)" aria-hidden="true"></div><code>--color-text-standards</code><span class="token-value">var(--color-standards-muted-text)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-surface-page)" aria-hidden="true"></div><code>--color-surface-page</code><span class="token-value">var(--color-standards-background)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-surface-warm)" aria-hidden="true"></div><code>--color-surface-warm</code><span class="token-value">var(--color-standards-warm-white)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-surface-subtle)" aria-hidden="true"></div><code>--color-surface-subtle</code><span class="token-value">var(--color-standards-near-white)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-border-subtle)" aria-hidden="true"></div><code>--color-border-subtle</code><span class="token-value">var(--color-standards-warm-gray)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-accent)" aria-hidden="true"></div><code>--color-accent</code><span class="token-value">var(--color-standards-gold)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-accent-light)" aria-hidden="true"></div><code>--color-accent-light</code><span class="token-value">var(--color-standards-gold-light)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-surface-disabled)" aria-hidden="true"></div><code>--color-surface-disabled</code><span class="token-value">var(--color-standards-warm-gray)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-accent-highlight)" aria-hidden="true"></div><code>--color-accent-highlight</code><span class="token-value">var(--color-standards-highlight)</span></div>
+          </div>
+          <h4>Gradients</h4>
+          <div class="token-grid">
+            <div class="token-swatch"><div class="token-sample" style="background: var(--gradient-secondary-500)" aria-hidden="true"></div><code>--gradient-secondary-500</code><span class="token-value">linear-gradient(0deg, #dbb575 3.5%, #aa556a 84.84%)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--gradient-standards-gold)" aria-hidden="true"></div><code>--gradient-standards-gold</code><span class="token-value">linear-gradient(180deg, #e59501 0%, #e9cf72 49%, #e59500 100%)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--gradient-word-pill-character)" aria-hidden="true"></div><code>--gradient-word-pill-character</code><span class="token-value">linear-gradient(180deg, var(--color-word-pill-character) 0%, var(--color-word-pill-character-light) 49%, var(--color-word-pill-character) 100%)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--gradient-word-pill-setting)" aria-hidden="true"></div><code>--gradient-word-pill-setting</code><span class="token-value">linear-gradient(180deg, var(--color-secondary-300) 0%, var(--color-word-pill-setting-light) 48%, var(--color-secondary-300) 100%)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--gradient-word-pill-theme)" aria-hidden="true"></div><code>--gradient-word-pill-theme</code><span class="token-value">linear-gradient(180deg, var(--color-standards-highlight) 0%, var(--color-white) 50%, var(--color-standards-highlight) 98%)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--gradient-word-pill-conflict)" aria-hidden="true"></div><code>--gradient-word-pill-conflict</code><span class="token-value">linear-gradient(180deg, var(--color-word-pill-conflict) 0%, var(--color-word-pill-conflict-light) 50%, var(--color-word-pill-conflict) 100%)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--gradient-word-pill-twist)" aria-hidden="true"></div><code>--gradient-word-pill-twist</code><span class="token-value">linear-gradient(180deg, var(--color-word-pill-twist) 0%, var(--color-word-pill-twist-light) 50%, var(--color-word-pill-twist) 99%)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--gradient-word-pill-object)" aria-hidden="true"></div><code>--gradient-word-pill-object</code><span class="token-value">linear-gradient(180deg, var(--color-word-pill-object) 0%, var(--color-word-pill-object-light) 50%, var(--color-word-pill-object) 99%)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--gradient-word-pill-genre)" aria-hidden="true"></div><code>--gradient-word-pill-genre</code><span class="token-value">linear-gradient(180deg, var(--color-word-pill-genre) 0%, var(--color-word-pill-genre-light) 50%, var(--color-word-pill-genre) 100%)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--gradient-word-pill-regular)" aria-hidden="true"></div><code>--gradient-word-pill-regular</code><span class="token-value">linear-gradient(180deg, var(--color-standards-gold) 0%, var(--color-word-pill-regular-light) 49%, var(--color-standards-gold) 100%)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--gradient-secondary)" aria-hidden="true"></div><code>--gradient-secondary</code><span class="token-value">var(--gradient-secondary-500)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--gradient-accent)" aria-hidden="true"></div><code>--gradient-accent</code><span class="token-value">var(--gradient-standards-gold)</span></div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="typography-heading" id="typography">
+        <h3 id="typography-heading">Typography</h3>
+        <div class="field-grid">
+          <div class="field-group font-barlow"><h4 class="font-barlow">Barlow</h4><p class="font-regular">Regular 400 — The quick brown fox</p><p class="font-medium">Medium 500 — The quick brown fox</p><p class="font-semibold">Semibold 600 — The quick brown fox</p><p class="font-bold">Bold 700 — The quick brown fox</p></div>
+          <div class="field-group font-quicksand"><h4 class="font-quicksand">Quicksand</h4><p class="font-regular">Regular 400 — The quick brown fox</p><p class="font-medium">Medium 500 — The quick brown fox</p><p class="font-semibold">Semibold 600 — The quick brown fox</p><p class="font-bold">Bold 700 — The quick brown fox</p></div>
+          <div class="field-group font-barlow-condensed"><h4 class="font-barlow-condensed">Barlow Condensed</h4><p class="font-regular">Regular 400 — The quick brown fox</p><p class="font-medium">Medium 500 — The quick brown fox</p><p class="font-semibold">Semibold 600 — The quick brown fox</p><p class="font-bold">Bold 700 — The quick brown fox</p></div>
+        </div>
+      </section>
+      <section id="spacing" aria-labelledby="spacing-title">
+        <h3 id="spacing-title">Spacing</h3>
+        <div class="foundation-panel">
+          <div class="spacing-example"><code>--space-0</code><span>0</span><div class="spacing-track"><div class="spacing-sample" style="inline-size: var(--space-0)" aria-hidden="true"></div></div></div>
+          <div class="spacing-example"><code>--space-0-5</code><span>0.125rem (2px)</span><div class="spacing-track"><div class="spacing-sample" style="inline-size: var(--space-0-5)" aria-hidden="true"></div></div></div>
+          <div class="spacing-example"><code>--space-1</code><span>0.25rem (4px)</span><div class="spacing-track"><div class="spacing-sample" style="inline-size: var(--space-1)" aria-hidden="true"></div></div></div>
+          <div class="spacing-example"><code>--space-1-5</code><span>0.375rem (6px)</span><div class="spacing-track"><div class="spacing-sample" style="inline-size: var(--space-1-5)" aria-hidden="true"></div></div></div>
+          <div class="spacing-example"><code>--space-2</code><span>0.5rem (8px)</span><div class="spacing-track"><div class="spacing-sample" style="inline-size: var(--space-2)" aria-hidden="true"></div></div></div>
+          <div class="spacing-example"><code>--space-3</code><span>0.75rem (12px)</span><div class="spacing-track"><div class="spacing-sample" style="inline-size: var(--space-3)" aria-hidden="true"></div></div></div>
+          <div class="spacing-example"><code>--space-4</code><span>1rem (16px)</span><div class="spacing-track"><div class="spacing-sample" style="inline-size: var(--space-4)" aria-hidden="true"></div></div></div>
+          <div class="spacing-example"><code>--space-5</code><span>1.25rem (20px)</span><div class="spacing-track"><div class="spacing-sample" style="inline-size: var(--space-5)" aria-hidden="true"></div></div></div>
+          <div class="spacing-example"><code>--space-6</code><span>1.5rem (24px)</span><div class="spacing-track"><div class="spacing-sample" style="inline-size: var(--space-6)" aria-hidden="true"></div></div></div>
+          <div class="spacing-example"><code>--space-8</code><span>2rem (32px)</span><div class="spacing-track"><div class="spacing-sample" style="inline-size: var(--space-8)" aria-hidden="true"></div></div></div>
+          <div class="spacing-example"><code>--space-10</code><span>2.5rem (40px)</span><div class="spacing-track"><div class="spacing-sample" style="inline-size: var(--space-10)" aria-hidden="true"></div></div></div>
+          <div class="spacing-example"><code>--space-12</code><span>3rem (48px)</span><div class="spacing-track"><div class="spacing-sample" style="inline-size: var(--space-12)" aria-hidden="true"></div></div></div>
+          <div class="spacing-example"><code>--space-16</code><span>4rem (64px)</span><div class="spacing-track"><div class="spacing-sample" style="inline-size: var(--space-16)" aria-hidden="true"></div></div></div>
+          <div class="spacing-example"><code>--space-20</code><span>5rem (80px)</span><div class="spacing-track"><div class="spacing-sample" style="inline-size: var(--space-20)" aria-hidden="true"></div></div></div>
+          <div class="spacing-example"><code>--space-24</code><span>6rem (96px)</span><div class="spacing-track"><div class="spacing-sample" style="inline-size: var(--space-24)" aria-hidden="true"></div></div></div>
+        </div>
+      </section>
+      <section aria-labelledby="radius-title" id="border-radius">
+        <h3 id="radius-title">Border radius</h3>
+        <div class="foundation-panel">
+          <div class="samples">
+            <div class="radius-swatch radius-none">none</div>
+            <div class="radius-swatch radius-sm">sm</div>
+            <div class="radius-swatch radius-md">md</div>
+            <div class="radius-swatch radius-lg">lg</div>
+            <div class="radius-swatch radius-xl">xl</div>
+            <div class="radius-swatch radius-2xl">2xl</div>
+            <div class="radius-swatch radius-full">full</div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="shadows-title" id="shadow-elevations">
+        <h3 id="shadows-title">Shadow elevations</h3>
+        <div class="foundation-panel elevation-grid">
+          <div class="elevation-card radius-xl elevation-2xs"><span>Elevation 2xs</span></div>
+          <div class="elevation-card radius-xl elevation-xs"><span>Elevation xs</span></div>
+          <div class="elevation-card radius-xl elevation-sm"><span>Elevation sm</span></div>
+          <div class="elevation-card radius-xl elevation-md"><span>Elevation md</span></div>
+          <div class="elevation-card radius-xl elevation-lg"><span>Elevation lg</span></div>
+          <div class="elevation-card radius-xl elevation-xl"><span>Elevation xl</span></div>
+          <div class="elevation-card radius-xl elevation-2xl"><span>Elevation 2xl</span></div>
+        </div>
+      </section>
+    </section>
+    <section class="showcase-category" id="atoms" aria-labelledby="atoms-title">
+      <h2 id="atoms-title">Atoms</h2>
+      <section id="logos" aria-labelledby="logos-title">
+        <h3 id="logos-title">PlotWeaver logos</h3>
+        <p>Original brand assets in their available sizes, with matching light and dark versions.</p>
+        <div class="foundation-panel logo-demo">
+          <h4>Light background</h4>
+          <div class="logo-examples">
+            <div class="logo-example">
+              <span>Bug / Small — 48 × 48px</span>
+              <pw-logo variant="bug" size="small" theme="light"></pw-logo>
+            </div>
+            <div class="logo-example">
+              <span>Bug / Large — 96 × 96px</span>
+              <pw-logo variant="bug" size="large" theme="light"></pw-logo>
+            </div>
+            <div class="logo-example">
+              <span>Stacked / Small — 277 × 123px</span>
+              <pw-logo variant="stacked" size="small" theme="light"></pw-logo>
+            </div>
+            <div class="logo-example">
+              <span>Wordmark / Small — 250 × 43px</span>
+              <pw-logo variant="wordmark" size="small" theme="light"></pw-logo>
+            </div>
+            <div class="logo-example logo-example-wide">
+              <span>Wordmark / Large — 555 × 94px</span>
+              <pw-logo variant="wordmark" size="large" theme="light"></pw-logo>
+            </div>
+          </div>
+        </div>
+        <div class="foundation-panel logo-demo showcase-dark">
+          <h4>Dark background</h4>
+          <div class="logo-examples">
+            <div class="logo-example">
+              <span>Bug / Small — 48 × 48px</span>
+              <pw-logo variant="bug" size="small" theme="dark"></pw-logo>
+            </div>
+            <div class="logo-example">
+              <span>Bug / Large — 96 × 96px</span>
+              <pw-logo variant="bug" size="large" theme="dark"></pw-logo>
+            </div>
+            <div class="logo-example">
+              <span>Stacked / Small — 278 × 126px</span>
+              <pw-logo variant="stacked" size="small" theme="dark"></pw-logo>
+            </div>
+            <div class="logo-example">
+              <span>Wordmark / Small — 250 × 43px</span>
+              <pw-logo variant="wordmark" size="small" theme="dark"></pw-logo>
+            </div>
+            <div class="logo-example logo-example-wide">
+              <span>Wordmark / Large — 555 × 94px</span>
+              <pw-logo variant="wordmark" size="large" theme="dark"></pw-logo>
+            </div>
+          </div>
+        </div>
+        <div class="foundation-panel">
+          <h4>Custom width and linked logo</h4>
+          <div class="samples">
+            <pw-logo variant="stacked" width="200px"></pw-logo>
+            <pw-logo variant="wordmark" width="180px" href="#logos"></pw-logo>
+          </div>
+          <p>The stacked artwork has one native size per theme. Custom width scales the existing asset without distortion.</p>
+        </div>
+      </section>
+      <section id="pnp-logos" aria-labelledby="pnp-logos-title">
+        <h3 id="pnp-logos-title">Play &amp; Ponder logos</h3>
+        <p>Original Play &amp; Ponder artwork and character variants: Matt, Maryam and Emily.</p>
+        <div class="foundation-panel logo-demo">
+          <h4>Light background</h4>
+          <div class="logo-examples">
+            <div class="logo-example logo-example-wide">
+              <span>Play &amp; Ponder / Large — 408 × 325px</span>
+              <pw-pnp-logo variant="regular" size="large" theme="light"></pw-pnp-logo>
+            </div>
+            <div class="logo-example">
+              <span>Matt / Small — 206 × 145px</span>
+              <pw-pnp-logo variant="matt" size="small" theme="light"></pw-pnp-logo>
+            </div>
+            <div class="logo-example">
+              <span>Matt / Large — 304 × 214px</span>
+              <pw-pnp-logo variant="matt" size="large" theme="light"></pw-pnp-logo>
+            </div>
+            <div class="logo-example">
+              <span>Maryam / Small — 206 × 145px</span>
+              <pw-pnp-logo variant="maryam" size="small" theme="light"></pw-pnp-logo>
+            </div>
+            <div class="logo-example">
+              <span>Maryam / Large — 304 × 214px</span>
+              <pw-pnp-logo variant="maryam" size="large" theme="light"></pw-pnp-logo>
+            </div>
+            <div class="logo-example">
+              <span>Emily / Small — 206 × 145px</span>
+              <pw-pnp-logo variant="emily" size="small" theme="light"></pw-pnp-logo>
+            </div>
+            <div class="logo-example">
+              <span>Emily / Large — 304 × 214px</span>
+              <pw-pnp-logo variant="emily" size="large" theme="light"></pw-pnp-logo>
+            </div>
+          </div>
+        </div>
+        <div class="foundation-panel logo-demo showcase-dark">
+          <h4>Dark background</h4>
+          <div class="logo-examples">
+            <div class="logo-example logo-example-wide">
+              <span>Play &amp; Ponder / Large — 410 × 325px</span>
+              <pw-pnp-logo variant="regular" size="large" theme="dark"></pw-pnp-logo>
+            </div>
+            <div class="logo-example">
+              <span>Matt / Small — 206 × 145px</span>
+              <pw-pnp-logo variant="matt" size="small" theme="dark"></pw-pnp-logo>
+            </div>
+            <div class="logo-example">
+              <span>Matt / Large — 304 × 214px</span>
+              <pw-pnp-logo variant="matt" size="large" theme="dark"></pw-pnp-logo>
+            </div>
+            <div class="logo-example">
+              <span>Maryam / Small — 206 × 145px</span>
+              <pw-pnp-logo variant="maryam" size="small" theme="dark"></pw-pnp-logo>
+            </div>
+            <div class="logo-example">
+              <span>Maryam / Large — 304 × 214px</span>
+              <pw-pnp-logo variant="maryam" size="large" theme="dark"></pw-pnp-logo>
+            </div>
+            <div class="logo-example">
+              <span>Emily / Small — 206 × 145px</span>
+              <pw-pnp-logo variant="emily" size="small" theme="dark"></pw-pnp-logo>
+            </div>
+            <div class="logo-example">
+              <span>Emily / Large — 304 × 214px</span>
+              <pw-pnp-logo variant="emily" size="large" theme="dark"></pw-pnp-logo>
+            </div>
+          </div>
+        </div>
+        <div class="foundation-panel">
+          <h4>Custom width and linked logo</h4>
+          <div class="samples">
+            <pw-pnp-logo variant="regular" width="200px"></pw-pnp-logo>
+            <pw-pnp-logo variant="matt" size="small" width="150px" href="#pnp-logos"></pw-pnp-logo>
+          </div>
+          <p>The regular Play &amp; Ponder logo has only large source artwork; a custom width scales it without distortion.</p>
+        </div>
+      </section>
+      <section aria-labelledby="dividers-title" id="dividers">
+        <h3 id="dividers-title">Dividers</h3>
+        <div class="foundation-panel">
+          <h4>Horizontal</h4>
+          <div class="divider-demo">
+            <span>primary / small</span>
+            <pw-divider variant="primary" size="small"></pw-divider>
+            <span>primary / medium</span>
+            <pw-divider variant="primary" size="medium"></pw-divider>
+            <span>primary / large</span>
+            <pw-divider variant="primary" size="large"></pw-divider>
+            <span>secondary / small</span>
+            <pw-divider variant="secondary" size="small"></pw-divider>
+            <span>secondary / medium</span>
+            <pw-divider variant="secondary" size="medium"></pw-divider>
+            <span>secondary / large</span>
+            <pw-divider variant="secondary" size="large"></pw-divider>
+          </div>
+          <h4>Vertical</h4>
+          <div class="divider-vertical-demo">
+            <div><span>primary / small</span><pw-divider variant="primary" size="small" orientation="vertical"></pw-divider></div>
+            <div><span>primary / medium</span><pw-divider variant="primary" size="medium" orientation="vertical"></pw-divider></div>
+            <div><span>primary / large</span><pw-divider variant="primary" size="large" orientation="vertical"></pw-divider></div>
+            <div><span>secondary / small</span><pw-divider variant="secondary" size="small" orientation="vertical"></pw-divider></div>
+            <div><span>secondary / medium</span><pw-divider variant="secondary" size="medium" orientation="vertical"></pw-divider></div>
+            <div><span>secondary / large</span><pw-divider variant="secondary" size="large" orientation="vertical"></pw-divider></div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="containers-title" id="containers">
+        <h3 id="containers-title">Containers</h3>
+        <div class="foundation-panel">
+          <h4>Large</h4>
+          <div class="container-pair">
+            <pw-container size="large" variant="filled">Filled</pw-container>
+            <pw-container size="large" variant="outlined">Outlined</pw-container>
+          </div>
+          <h4>Medium</h4>
+          <div class="container-pair">
+            <pw-container size="medium" variant="filled">Filled</pw-container>
+            <pw-container size="medium" variant="outlined">Outlined</pw-container>
+          </div>
+          <h4>Small</h4>
+          <div class="container-pair">
+            <pw-container size="small" variant="filled">Filled</pw-container>
+            <pw-container size="small" variant="outlined">Outlined</pw-container>
+          </div>
+          <h4>Container with elevation</h4>
+          <div class="container-pair">
+            <pw-container size="small" elevation="2xs">Elevation 2xs</pw-container>
+            <pw-container size="small" elevation="xs">Elevation xs</pw-container>
+            <pw-container size="small" elevation="sm">Elevation sm</pw-container>
+            <pw-container size="small" elevation="md">Elevation md</pw-container>
+            <pw-container size="small" elevation="lg">Elevation lg</pw-container>
+            <pw-container size="small" elevation="xl">Elevation xl</pw-container>
+            <pw-container size="small" elevation="2xl">Elevation 2xl</pw-container>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="word-pills-title" id="word-pills">
+        <h3 id="word-pills-title">Word pills</h3>
+        <div class="foundation-panel">
+          <h4>Small</h4>
+          <div class="word-pill-examples">
+            <div class="word-pill-example"><span>Character</span><pw-word-pill variant="character" size="small">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Setting</span><pw-word-pill variant="setting" size="small">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Theme</span><pw-word-pill variant="theme" size="small">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Conflict</span><pw-word-pill variant="conflict" size="small">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Twist</span><pw-word-pill variant="twist" size="small">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Object</span><pw-word-pill variant="object" size="small">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Genre</span><pw-word-pill variant="genre" size="small">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Regular</span><pw-word-pill variant="regular" size="small">Word</pw-word-pill></div>
+          </div>
+          <h4>Medium</h4>
+          <div class="word-pill-examples">
+            <div class="word-pill-example"><span>Character</span><pw-word-pill variant="character" size="medium">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Setting</span><pw-word-pill variant="setting" size="medium">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Theme</span><pw-word-pill variant="theme" size="medium">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Conflict</span><pw-word-pill variant="conflict" size="medium">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Twist</span><pw-word-pill variant="twist" size="medium">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Object</span><pw-word-pill variant="object" size="medium">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Genre</span><pw-word-pill variant="genre" size="medium">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Regular</span><pw-word-pill variant="regular" size="medium">Word</pw-word-pill></div>
+          </div>
+          <h4>Large</h4>
+          <div class="word-pill-examples">
+            <div class="word-pill-example"><span>Character</span><pw-word-pill variant="character" size="large">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Setting</span><pw-word-pill variant="setting" size="large">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Theme</span><pw-word-pill variant="theme" size="large">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Conflict</span><pw-word-pill variant="conflict" size="large">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Twist</span><pw-word-pill variant="twist" size="large">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Object</span><pw-word-pill variant="object" size="large">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Genre</span><pw-word-pill variant="genre" size="large">Word</pw-word-pill></div>
+            <div class="word-pill-example"><span>Regular</span><pw-word-pill variant="regular" size="large">Word</pw-word-pill></div>
+          </div>
+        </div>
+        <div class="foundation-panel">
+          <h4>Variable-length words and phrases</h4>
+          <div class="samples">
+            <pw-word-pill variant="character" size="large">Detective</pw-word-pill>
+            <pw-word-pill variant="setting" size="large">Abandoned castle</pw-word-pill>
+            <pw-word-pill variant="theme" size="large">Redemption</pw-word-pill>
+            <pw-word-pill variant="conflict" size="large">Betrayal</pw-word-pill>
+            <pw-word-pill variant="twist" size="large">Secret identity</pw-word-pill>
+            <pw-word-pill variant="object" size="large">Ancient key</pw-word-pill>
+            <pw-word-pill variant="genre" size="large">Mystery</pw-word-pill>
+            <pw-word-pill variant="regular" size="large">Adventure</pw-word-pill>
+          </div>
+        </div>
+      </section>
+      <section id="buttons" aria-labelledby="buttons-title">
+        <h3 id="buttons-title">Buttons</h3>
+        <div class="button-group">
+          <h4>Primary / Large</h4>
+          <p>Enabled — hover, press or focus to test</p>
+          <div class="samples">
+            <pw-button variant="primary" size="large">Text</pw-button>
+            <pw-button variant="primary" size="large" icon="actions/Add.svg">Leading icon</pw-button>
+            <pw-button variant="primary" size="large" trailing-icon="navigation/ArrowForward.svg">Trailing icon</pw-button>
+            <pw-button variant="primary" size="large" icon="actions/Add.svg" trailing-icon="navigation/ArrowForward.svg">Both icons</pw-button>
+            <pw-button variant="primary" size="large" icon-only icon="actions/Add.svg" aria-label="Add"></pw-button>
+            <pw-button variant="primary" size="large" dropdown>Dropdown</pw-button>
+          </div>
+          <p>Disabled</p>
+          <div class="samples">
+            <pw-button variant="primary" size="large" disabled>Text</pw-button>
+            <pw-button variant="primary" size="large" disabled icon="actions/Add.svg">Leading icon</pw-button>
+            <pw-button variant="primary" size="large" disabled trailing-icon="navigation/ArrowForward.svg">Trailing icon</pw-button>
+            <pw-button variant="primary" size="large" disabled icon="actions/Add.svg" trailing-icon="navigation/ArrowForward.svg">Both icons</pw-button>
+            <pw-button variant="primary" size="large" disabled icon-only icon="actions/Add.svg" aria-label="Add"></pw-button>
+            <pw-button variant="primary" size="large" disabled dropdown>Dropdown</pw-button>
+          </div>
+          <div class="samples">
+            <pw-button variant="primary" size="large" href="#labels">Link example</pw-button>
+            <pw-button variant="primary" size="large" href="#labels" disabled>Disabled link</pw-button>
+          </div>
+        </div>
+        <div class="button-group">
+          <h4>Primary / Small</h4>
+          <p>Enabled — hover, press or focus to test</p>
+          <div class="samples">
+            <pw-button variant="primary" size="small">Text</pw-button>
+            <pw-button variant="primary" size="small" icon="actions/Add.svg">Leading icon</pw-button>
+            <pw-button variant="primary" size="small" trailing-icon="navigation/ArrowForward.svg">Trailing icon</pw-button>
+            <pw-button variant="primary" size="small" icon="actions/Add.svg" trailing-icon="navigation/ArrowForward.svg">Both icons</pw-button>
+            <pw-button variant="primary" size="small" icon-only icon="actions/Add.svg" aria-label="Add"></pw-button>
+            <pw-button variant="primary" size="small" dropdown>Dropdown</pw-button>
+          </div>
+          <p>Disabled</p>
+          <div class="samples">
+            <pw-button variant="primary" size="small" disabled>Text</pw-button>
+            <pw-button variant="primary" size="small" disabled icon="actions/Add.svg">Leading icon</pw-button>
+            <pw-button variant="primary" size="small" disabled trailing-icon="navigation/ArrowForward.svg">Trailing icon</pw-button>
+            <pw-button variant="primary" size="small" disabled icon="actions/Add.svg" trailing-icon="navigation/ArrowForward.svg">Both icons</pw-button>
+            <pw-button variant="primary" size="small" disabled icon-only icon="actions/Add.svg" aria-label="Add"></pw-button>
+            <pw-button variant="primary" size="small" disabled dropdown>Dropdown</pw-button>
+          </div>
+          <div class="samples">
+            <pw-button variant="primary" size="small" href="#labels">Link example</pw-button>
+            <pw-button variant="primary" size="small" href="#labels" disabled>Disabled link</pw-button>
+          </div>
+        </div>
+        <div class="button-group">
+          <h4>Secondary / Large</h4>
+          <p>Enabled — hover, press or focus to test</p>
+          <div class="samples">
+            <pw-button variant="secondary" size="large">Text</pw-button>
+            <pw-button variant="secondary" size="large" icon="actions/Add.svg">Leading icon</pw-button>
+            <pw-button variant="secondary" size="large" trailing-icon="navigation/ArrowForward.svg">Trailing icon</pw-button>
+            <pw-button variant="secondary" size="large" icon="actions/Add.svg" trailing-icon="navigation/ArrowForward.svg">Both icons</pw-button>
+            <pw-button variant="secondary" size="large" icon-only icon="actions/Add.svg" aria-label="Add"></pw-button>
+            <pw-button variant="secondary" size="large" dropdown>Dropdown</pw-button>
+          </div>
+          <p>Disabled</p>
+          <div class="samples">
+            <pw-button variant="secondary" size="large" disabled>Text</pw-button>
+            <pw-button variant="secondary" size="large" disabled icon="actions/Add.svg">Leading icon</pw-button>
+            <pw-button variant="secondary" size="large" disabled trailing-icon="navigation/ArrowForward.svg">Trailing icon</pw-button>
+            <pw-button variant="secondary" size="large" disabled icon="actions/Add.svg" trailing-icon="navigation/ArrowForward.svg">Both icons</pw-button>
+            <pw-button variant="secondary" size="large" disabled icon-only icon="actions/Add.svg" aria-label="Add"></pw-button>
+            <pw-button variant="secondary" size="large" disabled dropdown>Dropdown</pw-button>
+          </div>
+          <div class="samples">
+            <pw-button variant="secondary" size="large" href="#labels">Link example</pw-button>
+            <pw-button variant="secondary" size="large" href="#labels" disabled>Disabled link</pw-button>
+          </div>
+        </div>
+        <div class="button-group">
+          <h4>Secondary / Small</h4>
+          <p>Enabled — hover, press or focus to test</p>
+          <div class="samples">
+            <pw-button variant="secondary" size="small">Text</pw-button>
+            <pw-button variant="secondary" size="small" icon="actions/Add.svg">Leading icon</pw-button>
+            <pw-button variant="secondary" size="small" trailing-icon="navigation/ArrowForward.svg">Trailing icon</pw-button>
+            <pw-button variant="secondary" size="small" icon="actions/Add.svg" trailing-icon="navigation/ArrowForward.svg">Both icons</pw-button>
+            <pw-button variant="secondary" size="small" icon-only icon="actions/Add.svg" aria-label="Add"></pw-button>
+            <pw-button variant="secondary" size="small" dropdown>Dropdown</pw-button>
+          </div>
+          <p>Disabled</p>
+          <div class="samples">
+            <pw-button variant="secondary" size="small" disabled>Text</pw-button>
+            <pw-button variant="secondary" size="small" disabled icon="actions/Add.svg">Leading icon</pw-button>
+            <pw-button variant="secondary" size="small" disabled trailing-icon="navigation/ArrowForward.svg">Trailing icon</pw-button>
+            <pw-button variant="secondary" size="small" disabled icon="actions/Add.svg" trailing-icon="navigation/ArrowForward.svg">Both icons</pw-button>
+            <pw-button variant="secondary" size="small" disabled icon-only icon="actions/Add.svg" aria-label="Add"></pw-button>
+            <pw-button variant="secondary" size="small" disabled dropdown>Dropdown</pw-button>
+          </div>
+          <div class="samples">
+            <pw-button variant="secondary" size="small" href="#labels">Link example</pw-button>
+            <pw-button variant="secondary" size="small" href="#labels" disabled>Disabled link</pw-button>
+          </div>
+        </div>
+        <div class="button-group">
+          <h4>Text / Large</h4>
+          <p>Enabled — hover, press or focus to test</p>
+          <div class="samples">
+            <pw-button variant="text" size="large">Text</pw-button>
+            <pw-button variant="text" size="large" icon="actions/Add.svg">Leading icon</pw-button>
+            <pw-button variant="text" size="large" trailing-icon="navigation/ArrowForward.svg">Trailing icon</pw-button>
+            <pw-button variant="text" size="large" icon="actions/Add.svg" trailing-icon="navigation/ArrowForward.svg">Both icons</pw-button>
+            <pw-button variant="text" size="large" icon-only icon="actions/Add.svg" aria-label="Add"></pw-button>
+            <pw-button variant="text" size="large" dropdown>Dropdown</pw-button>
+          </div>
+          <p>Disabled</p>
+          <div class="samples">
+            <pw-button variant="text" size="large" disabled>Text</pw-button>
+            <pw-button variant="text" size="large" disabled icon="actions/Add.svg">Leading icon</pw-button>
+            <pw-button variant="text" size="large" disabled trailing-icon="navigation/ArrowForward.svg">Trailing icon</pw-button>
+            <pw-button variant="text" size="large" disabled icon="actions/Add.svg" trailing-icon="navigation/ArrowForward.svg">Both icons</pw-button>
+            <pw-button variant="text" size="large" disabled icon-only icon="actions/Add.svg" aria-label="Add"></pw-button>
+            <pw-button variant="text" size="large" disabled dropdown>Dropdown</pw-button>
+          </div>
+          <div class="samples">
+            <pw-button variant="text" size="large" href="#labels">Link example</pw-button>
+            <pw-button variant="text" size="large" href="#labels" disabled>Disabled link</pw-button>
+          </div>
+        </div>
+        <div class="button-group">
+          <h4>Text / Small</h4>
+          <p>Enabled — hover, press or focus to test</p>
+          <div class="samples">
+            <pw-button variant="text" size="small">Text</pw-button>
+            <pw-button variant="text" size="small" icon="actions/Add.svg">Leading icon</pw-button>
+            <pw-button variant="text" size="small" trailing-icon="navigation/ArrowForward.svg">Trailing icon</pw-button>
+            <pw-button variant="text" size="small" icon="actions/Add.svg" trailing-icon="navigation/ArrowForward.svg">Both icons</pw-button>
+            <pw-button variant="text" size="small" icon-only icon="actions/Add.svg" aria-label="Add"></pw-button>
+            <pw-button variant="text" size="small" dropdown>Dropdown</pw-button>
+          </div>
+          <p>Disabled</p>
+          <div class="samples">
+            <pw-button variant="text" size="small" disabled>Text</pw-button>
+            <pw-button variant="text" size="small" disabled icon="actions/Add.svg">Leading icon</pw-button>
+            <pw-button variant="text" size="small" disabled trailing-icon="navigation/ArrowForward.svg">Trailing icon</pw-button>
+            <pw-button variant="text" size="small" disabled icon="actions/Add.svg" trailing-icon="navigation/ArrowForward.svg">Both icons</pw-button>
+            <pw-button variant="text" size="small" disabled icon-only icon="actions/Add.svg" aria-label="Add"></pw-button>
+            <pw-button variant="text" size="small" disabled dropdown>Dropdown</pw-button>
+          </div>
+          <div class="samples">
+            <pw-button variant="text" size="small" href="#labels">Link example</pw-button>
+            <pw-button variant="text" size="small" href="#labels" disabled>Disabled link</pw-button>
+          </div>
+        </div>
+      </section>
+      <section id="labels" aria-labelledby="labels-title"><h3 id="labels-title">Labels</h3><div class="samples">
+        <pw-label>Default</pw-label><pw-label required>Required</pw-label>
+        <pw-label info="Supporting information">Information</pw-label>
+        <pw-label required info="This field is mandatory">Information + required</pw-label>
+        <pw-label disabled>Disabled</pw-label><pw-label hint="Supporting text">With hint</pw-label>
+      </div></section>
+      <section id="text-fields" aria-labelledby="text-fields-title">
+        <h3 id="text-fields-title">Text fields</h3>
+        <p>Click or tab into a field to see its focus state.</p>
+        <div class="field-grid">
+          <div class="field-group">
+            <h4>Light / Plain</h4>
+            <pw-text-field theme="light" label="Default" placeholder="Enter value"></pw-text-field>
+            <pw-text-field theme="light" label="Invalid" placeholder="Enter value" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="light" label="Disabled" placeholder="Enter value" disabled></pw-text-field>
+            <pw-text-field theme="light" label="Readonly" placeholder="Enter value" readonly value="Example"></pw-text-field>
+          </div>
+          <div class="field-group">
+            <h4>Light / Right icon</h4>
+            <pw-text-field theme="light" label="Default" placeholder="Enter value" suffix-icon="status/Info.svg"></pw-text-field>
+            <pw-text-field theme="light" label="Invalid" placeholder="Enter value" suffix-icon="status/Info.svg" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="light" label="Disabled" placeholder="Enter value" suffix-icon="status/Info.svg" disabled></pw-text-field>
+            <pw-text-field theme="light" label="Readonly" placeholder="Enter value" suffix-icon="status/Info.svg" readonly value="Example"></pw-text-field>
+          </div>
+          <div class="field-group">
+            <h4>Light / Both icons</h4>
+            <pw-text-field theme="light" label="Default" placeholder="Enter value" prefix-icon="user/Person.svg" suffix-icon="status/Check.svg"></pw-text-field>
+            <pw-text-field theme="light" label="Invalid" placeholder="Enter value" prefix-icon="user/Person.svg" suffix-icon="status/Check.svg" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="light" label="Disabled" placeholder="Enter value" prefix-icon="user/Person.svg" suffix-icon="status/Check.svg" disabled></pw-text-field>
+            <pw-text-field theme="light" label="Readonly" placeholder="Enter value" prefix-icon="user/Person.svg" suffix-icon="status/Check.svg" readonly value="Example"></pw-text-field>
+          </div>
+          <div class="field-group">
+            <h4>Light / Left icon</h4>
+            <pw-text-field theme="light" label="Default" placeholder="Enter value" prefix-icon="communication/Mail.svg"></pw-text-field>
+            <pw-text-field theme="light" label="Invalid" placeholder="Enter value" prefix-icon="communication/Mail.svg" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="light" label="Disabled" placeholder="Enter value" prefix-icon="communication/Mail.svg" disabled></pw-text-field>
+            <pw-text-field theme="light" label="Readonly" placeholder="Enter value" prefix-icon="communication/Mail.svg" readonly value="Example"></pw-text-field>
+          </div>
+          <div class="field-group">
+            <h4>Light / Currency</h4>
+            <pw-text-field theme="light" label="Default" placeholder="0.00" type="currency"></pw-text-field>
+            <pw-text-field theme="light" label="Invalid" placeholder="0.00" type="currency" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="light" label="Disabled" placeholder="0.00" type="currency" disabled></pw-text-field>
+            <pw-text-field theme="light" label="Readonly" placeholder="0.00" type="currency" readonly value="12.50"></pw-text-field>
+          </div>
+          <div class="field-group">
+            <h4>Light / URL</h4>
+            <pw-text-field theme="light" label="Default" placeholder="https://example.com" type="url"></pw-text-field>
+            <pw-text-field theme="light" label="Invalid" placeholder="https://example.com" type="url" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="light" label="Disabled" placeholder="https://example.com" type="url" disabled></pw-text-field>
+            <pw-text-field theme="light" label="Readonly" placeholder="https://example.com" type="url" readonly value="https://example.com"></pw-text-field>
+          </div>
+          <div class="field-group">
+            <h4>Light / Email</h4>
+            <pw-text-field theme="light" label="Default" placeholder="name@example.com" type="email"></pw-text-field>
+            <pw-text-field theme="light" label="Invalid" placeholder="name@example.com" type="email" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="light" label="Disabled" placeholder="name@example.com" type="email" disabled></pw-text-field>
+            <pw-text-field theme="light" label="Readonly" placeholder="name@example.com" type="email" readonly value="name@example.com"></pw-text-field>
+          </div>
+          <div class="field-group">
+            <h4>Light / Select</h4>
+            <pw-text-field theme="light" label="Default" placeholder="Choose" type="select" options='["Starter","Pro"]'></pw-text-field>
+            <pw-text-field theme="light" label="Invalid" placeholder="Choose" type="select" options='["Starter","Pro"]' invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="light" label="Disabled" placeholder="Choose" type="select" options='["Starter","Pro"]' disabled></pw-text-field>
+            <pw-text-field theme="light" label="Readonly" placeholder="Choose" type="select" options='["Starter","Pro"]' readonly value="Starter"></pw-text-field>
+          </div>
+          <div class="field-group">
+            <h4>Light / Select with icon</h4>
+            <pw-text-field theme="light" label="Default" placeholder="Choose" type="select" prefix-icon="user/Person.svg" options='["Starter","Pro"]'></pw-text-field>
+            <pw-text-field theme="light" label="Invalid" placeholder="Choose" type="select" prefix-icon="user/Person.svg" options='["Starter","Pro"]' invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="light" label="Disabled" placeholder="Choose" type="select" prefix-icon="user/Person.svg" options='["Starter","Pro"]' disabled></pw-text-field>
+            <pw-text-field theme="light" label="Readonly" placeholder="Choose" type="select" prefix-icon="user/Person.svg" options='["Starter","Pro"]' readonly value="Starter"></pw-text-field>
+          </div>
+          <div class="field-group">
+            <h4>Light / Textarea</h4>
+            <pw-text-field theme="light" label="Default" placeholder="Write a story" type="textarea"></pw-text-field>
+            <pw-text-field theme="light" label="Invalid" placeholder="Write a story" type="textarea" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="light" label="Disabled" placeholder="Write a story" type="textarea" disabled></pw-text-field>
+            <pw-text-field theme="light" label="Readonly" placeholder="Write a story" type="textarea" readonly value="Example"></pw-text-field>
+          </div>
+          <div class="field-group">
+            <h4>Light / Password</h4>
+            <pw-text-field theme="light" label="Default" placeholder="Password" type="password"></pw-text-field>
+            <pw-text-field theme="light" label="Invalid" placeholder="Password" type="password" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="light" label="Disabled" placeholder="Password" type="password" disabled></pw-text-field>
+            <pw-text-field theme="light" label="Readonly" placeholder="Password" type="password" readonly value="Example123"></pw-text-field>
+          </div>
+          <div class="field-group showcase-dark">
+            <h4>Dark / Plain</h4>
+            <pw-text-field theme="dark" label="Default" placeholder="Enter value"></pw-text-field>
+            <pw-text-field theme="dark" label="Invalid" placeholder="Enter value" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="dark" label="Disabled" placeholder="Enter value" disabled></pw-text-field>
+            <pw-text-field theme="dark" label="Readonly" placeholder="Enter value" readonly value="Example"></pw-text-field>
+          </div>
+          <div class="field-group showcase-dark">
+            <h4>Dark / Right icon</h4>
+            <pw-text-field theme="dark" label="Default" placeholder="Enter value" suffix-icon="status/Info.svg"></pw-text-field>
+            <pw-text-field theme="dark" label="Invalid" placeholder="Enter value" suffix-icon="status/Info.svg" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="dark" label="Disabled" placeholder="Enter value" suffix-icon="status/Info.svg" disabled></pw-text-field>
+            <pw-text-field theme="dark" label="Readonly" placeholder="Enter value" suffix-icon="status/Info.svg" readonly value="Example"></pw-text-field>
+          </div>
+          <div class="field-group showcase-dark">
+            <h4>Dark / Both icons</h4>
+            <pw-text-field theme="dark" label="Default" placeholder="Enter value" prefix-icon="user/Person.svg" suffix-icon="status/Check.svg"></pw-text-field>
+            <pw-text-field theme="dark" label="Invalid" placeholder="Enter value" prefix-icon="user/Person.svg" suffix-icon="status/Check.svg" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="dark" label="Disabled" placeholder="Enter value" prefix-icon="user/Person.svg" suffix-icon="status/Check.svg" disabled></pw-text-field>
+            <pw-text-field theme="dark" label="Readonly" placeholder="Enter value" prefix-icon="user/Person.svg" suffix-icon="status/Check.svg" readonly value="Example"></pw-text-field>
+          </div>
+          <div class="field-group showcase-dark">
+            <h4>Dark / Left icon</h4>
+            <pw-text-field theme="dark" label="Default" placeholder="Enter value" prefix-icon="communication/Mail.svg"></pw-text-field>
+            <pw-text-field theme="dark" label="Invalid" placeholder="Enter value" prefix-icon="communication/Mail.svg" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="dark" label="Disabled" placeholder="Enter value" prefix-icon="communication/Mail.svg" disabled></pw-text-field>
+            <pw-text-field theme="dark" label="Readonly" placeholder="Enter value" prefix-icon="communication/Mail.svg" readonly value="Example"></pw-text-field>
+          </div>
+          <div class="field-group showcase-dark">
+            <h4>Dark / Currency</h4>
+            <pw-text-field theme="dark" label="Default" placeholder="0.00" type="currency"></pw-text-field>
+            <pw-text-field theme="dark" label="Invalid" placeholder="0.00" type="currency" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="dark" label="Disabled" placeholder="0.00" type="currency" disabled></pw-text-field>
+            <pw-text-field theme="dark" label="Readonly" placeholder="0.00" type="currency" readonly value="12.50"></pw-text-field>
+          </div>
+          <div class="field-group showcase-dark">
+            <h4>Dark / URL</h4>
+            <pw-text-field theme="dark" label="Default" placeholder="https://example.com" type="url"></pw-text-field>
+            <pw-text-field theme="dark" label="Invalid" placeholder="https://example.com" type="url" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="dark" label="Disabled" placeholder="https://example.com" type="url" disabled></pw-text-field>
+            <pw-text-field theme="dark" label="Readonly" placeholder="https://example.com" type="url" readonly value="https://example.com"></pw-text-field>
+          </div>
+          <div class="field-group showcase-dark">
+            <h4>Dark / Email</h4>
+            <pw-text-field theme="dark" label="Default" placeholder="name@example.com" type="email"></pw-text-field>
+            <pw-text-field theme="dark" label="Invalid" placeholder="name@example.com" type="email" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="dark" label="Disabled" placeholder="name@example.com" type="email" disabled></pw-text-field>
+            <pw-text-field theme="dark" label="Readonly" placeholder="name@example.com" type="email" readonly value="name@example.com"></pw-text-field>
+          </div>
+          <div class="field-group showcase-dark">
+            <h4>Dark / Select</h4>
+            <pw-text-field theme="dark" label="Default" placeholder="Choose" type="select" options='["Starter","Pro"]'></pw-text-field>
+            <pw-text-field theme="dark" label="Invalid" placeholder="Choose" type="select" options='["Starter","Pro"]' invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="dark" label="Disabled" placeholder="Choose" type="select" options='["Starter","Pro"]' disabled></pw-text-field>
+            <pw-text-field theme="dark" label="Readonly" placeholder="Choose" type="select" options='["Starter","Pro"]' readonly value="Starter"></pw-text-field>
+          </div>
+          <div class="field-group showcase-dark">
+            <h4>Dark / Select with icon</h4>
+            <pw-text-field theme="dark" label="Default" placeholder="Choose" type="select" prefix-icon="user/Person.svg" options='["Starter","Pro"]'></pw-text-field>
+            <pw-text-field theme="dark" label="Invalid" placeholder="Choose" type="select" prefix-icon="user/Person.svg" options='["Starter","Pro"]' invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="dark" label="Disabled" placeholder="Choose" type="select" prefix-icon="user/Person.svg" options='["Starter","Pro"]' disabled></pw-text-field>
+            <pw-text-field theme="dark" label="Readonly" placeholder="Choose" type="select" prefix-icon="user/Person.svg" options='["Starter","Pro"]' readonly value="Starter"></pw-text-field>
+          </div>
+          <div class="field-group showcase-dark">
+            <h4>Dark / Textarea</h4>
+            <pw-text-field theme="dark" label="Default" placeholder="Write a story" type="textarea"></pw-text-field>
+            <pw-text-field theme="dark" label="Invalid" placeholder="Write a story" type="textarea" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="dark" label="Disabled" placeholder="Write a story" type="textarea" disabled></pw-text-field>
+            <pw-text-field theme="dark" label="Readonly" placeholder="Write a story" type="textarea" readonly value="Example"></pw-text-field>
+          </div>
+          <div class="field-group showcase-dark">
+            <h4>Dark / Password</h4>
+            <pw-text-field theme="dark" label="Default" placeholder="Password" type="password"></pw-text-field>
+            <pw-text-field theme="dark" label="Invalid" placeholder="Password" type="password" invalid error="Please enter a valid value."></pw-text-field>
+            <pw-text-field theme="dark" label="Disabled" placeholder="Password" type="password" disabled></pw-text-field>
+            <pw-text-field theme="dark" label="Readonly" placeholder="Password" type="password" readonly value="Example123"></pw-text-field>
+          </div>
+        </div>
+      </section>
+      <section id="checkboxes" aria-labelledby="checkboxes-title">
+        <h3 id="checkboxes-title">Checkboxes</h3>
+        <p>Click a label or use Tab and Space to test native interaction.</p>
+        <div class="field-grid">
+          <div class="field-group choice-demo">
+            <h4>Light / Checkbox</h4>
+            <pw-checkbox theme="light" name="light-checkbox" value="unchecked" label="Unchecked"></pw-checkbox>
+            <pw-checkbox theme="light" name="light-checkbox" value="checked" label="Checked" checked></pw-checkbox>
+            <pw-checkbox theme="light" name="light-checkbox-disabled" value="unchecked" label="Disabled unchecked" disabled></pw-checkbox>
+            <pw-checkbox theme="light" name="light-checkbox-disabled" value="checked" label="Disabled checked" checked disabled></pw-checkbox>
+          </div>
+          <div class="field-group choice-demo showcase-dark">
+            <h4>Dark / Checkbox</h4>
+            <pw-checkbox theme="dark" name="dark-checkbox" value="unchecked" label="Unchecked"></pw-checkbox>
+            <pw-checkbox theme="dark" name="dark-checkbox" value="checked" label="Checked" checked></pw-checkbox>
+            <pw-checkbox theme="dark" name="dark-checkbox-disabled" value="unchecked" label="Disabled unchecked" disabled></pw-checkbox>
+            <pw-checkbox theme="dark" name="dark-checkbox-disabled" value="checked" label="Disabled checked" checked disabled></pw-checkbox>
+          </div>
+        </div>
+      </section>
+      <section id="radio-buttons" aria-labelledby="radio-buttons-title">
+        <h3 id="radio-buttons-title">Radio buttons</h3>
+        <p>Click a label or use Tab, Space and the arrow keys to test native interaction.</p>
+        <div class="field-grid">
+          <div class="field-group choice-demo">
+            <h4>Light / Radio</h4>
+            <pw-radio theme="light" name="light-radio" value="unchecked" label="Unchecked"></pw-radio>
+            <pw-radio theme="light" name="light-radio" value="checked" label="Checked" checked></pw-radio>
+            <pw-radio theme="light" name="light-radio-disabled" value="unchecked" label="Disabled unchecked" disabled></pw-radio>
+            <pw-radio theme="light" name="light-radio-disabled" value="checked" label="Disabled checked" checked disabled></pw-radio>
+          </div>
+          <div class="field-group choice-demo showcase-dark">
+            <h4>Dark / Radio</h4>
+            <pw-radio theme="dark" name="dark-radio" value="unchecked" label="Unchecked"></pw-radio>
+            <pw-radio theme="dark" name="dark-radio" value="checked" label="Checked" checked></pw-radio>
+            <pw-radio theme="dark" name="dark-radio-disabled" value="unchecked" label="Disabled unchecked" disabled></pw-radio>
+            <pw-radio theme="dark" name="dark-radio-disabled" value="checked" label="Disabled checked" checked disabled></pw-radio>
+          </div>
+        </div>
+        <fieldset class="choice-demo">
+          <legend>Choose a plan</legend>
+          <pw-radio name="showcase-plan" value="starter" label="Starter" checked></pw-radio>
+          <pw-radio name="showcase-plan" value="pro" label="Pro"></pw-radio>
+        </fieldset>
+      </section>
+      <section id="countdown-digits" aria-labelledby="countdown-digits-title">
+        <h3 id="countdown-digits-title">Countdown digits</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-countdown-digit value="08" label="Days"></pw-countdown-digit><pw-divider orientation="vertical" variant="primary" length="60px" decorative></pw-divider><pw-countdown-digit value="14" label="Hours"></pw-countdown-digit></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-countdown-digit value="08" label="Days" theme="dark"></pw-countdown-digit><pw-divider orientation="vertical" variant="primary" length="60px" decorative></pw-divider><pw-countdown-digit value="14" label="Hours" theme="dark"></pw-countdown-digit></div>
+        </div>
+      </section>
+    </section>
+    <section class="showcase-category" id="molecules" aria-labelledby="molecules-title">
+      <h2 id="molecules-title">Molecules</h2>
+      <section aria-labelledby="countdown-title" id="countdown-timer">
+        <h3 id="countdown-title">Countdown timer</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <pw-countdown target-date="2027-01-01T00:00:00-05:00"></pw-countdown>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <pw-countdown target-date="2027-01-01T00:00:00-05:00" theme="dark"></pw-countdown>
+        </div>
+      </section>
+    </section>
+    <section class="showcase-category" id="implementation-examples" aria-labelledby="implementation-examples-title">
+      <h2 id="implementation-examples-title">Implementation examples</h2>
+      <section id="native-form" aria-labelledby="native-form-title"><h3 id="native-form-title">Native form example</h3>
+        <form id="demo-form" class="form-example">
+          <pw-text-field name="email" type="email" label="Email" required autocomplete="email" placeholder="name@example.com"></pw-text-field>
+          <pw-text-field name="password" type="password" label="Password" required minlength="8" autocomplete="new-password" helper="At least 8 characters"></pw-text-field>
+          <pw-checkbox name="updates" value="yes" label="Send me updates"></pw-checkbox>
+          <fieldset class="choice-demo">
+            <legend>Plan (required)</legend>
+            <pw-radio name="plan" value="starter" label="Starter" required></pw-radio>
+            <pw-radio name="plan" value="pro" label="Pro" required></pw-radio>
+          </fieldset>
+          <div class="samples"><pw-button type="submit">Submit</pw-button><pw-button type="reset" variant="secondary">Reset</pw-button></div>
+          <output id="result" aria-live="polite"></output>
+        </form>
+      </section>
+    </section>
+  </main>
+  </div>
+  <script>
+    // Demonstrate form events without sending any entered values to a server.
+    const form = document.getElementById("demo-form");
+    const result = document.getElementById("result");
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      result.textContent = "Valid form submitted locally.";
+    });
+    form.addEventListener("reset", () => { result.textContent = "Form reset."; });
+  </script>
+</body>
+</html>

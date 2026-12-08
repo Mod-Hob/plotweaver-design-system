@@ -1,0 +1,42 @@
+:host {
+    display: inline-block;
+    max-inline-size: 100%;
+    vertical-align: middle;
+    --word-pill-background: var(--gradient-word-pill-regular);
+    --word-pill-font-size: var(--text-pill-medium);
+    --word-pill-min-height: var(--size-word-pill-medium);
+}
+:host([variant="character"]) { --word-pill-background: var(--gradient-word-pill-character); }
+:host([variant="setting"]) { --word-pill-background: var(--gradient-word-pill-setting); }
+:host([variant="theme"]) { --word-pill-background: var(--gradient-word-pill-theme); }
+:host([variant="conflict"]) { --word-pill-background: var(--gradient-word-pill-conflict); }
+:host([variant="twist"]) { --word-pill-background: var(--gradient-word-pill-twist); }
+:host([variant="object"]) { --word-pill-background: var(--gradient-word-pill-object); }
+:host([variant="genre"]) { --word-pill-background: var(--gradient-word-pill-genre); }
+
+:host([size="small"]) {
+    --word-pill-font-size: var(--text-pill-small);
+    --word-pill-min-height: var(--size-word-pill-small);
+}
+:host([size="large"]) {
+    --word-pill-font-size: var(--text-pill-large);
+    --word-pill-min-height: var(--size-word-pill-large);
+}
+.word-pill {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-inline-size: 100%;
+    min-block-size: var(--word-pill-min-height);
+    padding: var(--space-word-pill-block) var(--space-word-pill-inline);
+    border-radius: var(--radius-word-pill);
+    background: var(--word-pill-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-barlow-condensed);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--word-pill-font-size);
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
